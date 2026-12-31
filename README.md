@@ -46,10 +46,6 @@ other screen starts beating, even if you are far apart. Hold it to send a short 
 
 The other side of the button goes to GND. On a 4 leg button, use two legs diagonal from each other.
 
-VIN gives the screen 5V. MISO does not need to be connected.
-
-If the screen stays white, check for loose wires and lower `TFT_SPI_HZ` in `include/config.h`.
-
 ## Case
 
 The case files are in `assets/stl/case`. Print one of each for every board.
