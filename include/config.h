@@ -18,6 +18,7 @@
 #define STATUS_OFF_COLOR 0xC618
 
 // Positions on screen
+#define STATUS_Y 14 // Top of the status icons, raise it if the case hides them
 #define HEART_X 120
 #define HEART_Y 140
 #define MESSAGE_Y 276
@@ -40,6 +41,6 @@
 #define BEAT_COOLDOWN_MS 1000 // Shortest time between sent heartbeats
 
 // Wifi setup
-#define USE_SETUP_PAGE 0 // 0 = secrets.h (Wokwi), 1 = phone setup page (real board)
+#define USE_SETUP_PAGE 1 // 0 = secrets.h (Wokwi), 1 = phone setup page (real board)
 #define SETUP_AP_NAME "Heartbeat-Setup"
 #define SETUP_AP_PASSWORD "heartbeat123" // At least 8 characters

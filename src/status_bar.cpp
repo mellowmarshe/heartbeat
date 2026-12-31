@@ -18,14 +18,14 @@ void StatusBar::drawWifi(bool ok)
 {
     uint16_t color = ok ? STATUS_ON_COLOR : STATUS_OFF_COLOR;
 
-    display.fillRect(6, 6, 34, 28, BACKGROUND_COLOR);
-    display.fillCircle(22, 28, 3, color);
+    display.fillRect(6, STATUS_Y, 34, 28, BACKGROUND_COLOR);
+    display.fillCircle(22, STATUS_Y + 22, 3, color);
 
     // Two arcs, each drawn twice to make it 2px thick
-    display.drawCircleHelper(22, 28, 8, TOP_QUARTERS, color);
-    display.drawCircleHelper(22, 28, 9, TOP_QUARTERS, color);
-    display.drawCircleHelper(22, 28, 14, TOP_QUARTERS, color);
-    display.drawCircleHelper(22, 28, 15, TOP_QUARTERS, color);
+    display.drawCircleHelper(22, STATUS_Y + 22, 8, TOP_QUARTERS, color);
+    display.drawCircleHelper(22, STATUS_Y + 22, 9, TOP_QUARTERS, color);
+    display.drawCircleHelper(22, STATUS_Y + 22, 14, TOP_QUARTERS, color);
+    display.drawCircleHelper(22, STATUS_Y + 22, 15, TOP_QUARTERS, color);
 }
 
 // Top right: Cloud for the server connection
@@ -33,11 +33,11 @@ void StatusBar::drawCloud(bool ok)
 {
     uint16_t color = ok ? STATUS_ON_COLOR : STATUS_OFF_COLOR;
 
-    display.fillRect(198, 6, 36, 28, BACKGROUND_COLOR);
-    display.fillCircle(208, 24, 7, color);
-    display.fillCircle(217, 18, 9, color);
-    display.fillCircle(225, 24, 7, color);
-    display.fillRect(208, 24, 18, 8, color);
+    display.fillRect(198, STATUS_Y, 36, 28, BACKGROUND_COLOR);
+    display.fillCircle(208, STATUS_Y + 18, 7, color);
+    display.fillCircle(217, STATUS_Y + 12, 9, color);
+    display.fillCircle(225, STATUS_Y + 18, 7, color);
+    display.fillRect(208, STATUS_Y + 18, 18, 8, color);
 }
 
 // Left of the cloud: A person for your partner
@@ -45,15 +45,15 @@ void StatusBar::drawPartner(bool ok)
 {
     uint16_t color = ok ? STATUS_ON_COLOR : STATUS_OFF_COLOR;
 
-    display.fillRect(160, 6, 30, 28, BACKGROUND_COLOR);
-    display.fillCircle(175, 13, 6, color);            // Head
-    display.fillRoundRect(164, 21, 23, 12, 6, color); // Shoulders
+    display.fillRect(160, STATUS_Y, 30, 28, BACKGROUND_COLOR);
+    display.fillCircle(175, STATUS_Y + 7, 6, color);             // Head
+    display.fillRoundRect(164, STATUS_Y + 15, 23, 12, 6, color); // Shoulders
 }
 
 // Top middle: Arrow (success) or cross (failure) to send
 void StatusBar::clearSendIcon()
 {
-    display.fillRect(106, 6, 30, 28, BACKGROUND_COLOR);
+    display.fillRect(106, STATUS_Y, 30, 28, BACKGROUND_COLOR);
 }
 
 void StatusBar::showSendResult(bool ok)
@@ -62,15 +62,15 @@ void StatusBar::showSendResult(bool ok)
 
     if (ok) // Send up arrow
     {
-        display.fillTriangle(120, 8, 110, 20, 130, 20, STATUS_ON_COLOR);
-        display.fillRect(117, 20, 7, 12, STATUS_ON_COLOR);
+        display.fillTriangle(120, STATUS_Y + 2, 110, STATUS_Y + 14, 130, STATUS_Y + 14, STATUS_ON_COLOR);
+        display.fillRect(117, STATUS_Y + 14, 7, 12, STATUS_ON_COLOR);
     }
     else // Send cross, made thicker with three lines side by side
     {
         for (int i = -1; i <= 1; i++)
         {
-            display.drawLine(111 + i, 11, 129 + i, 29, STATUS_ON_COLOR);
-            display.drawLine(129 + i, 11, 111 + i, 29, STATUS_ON_COLOR);
+            display.drawLine(111 + i, STATUS_Y + 5, 129 + i, STATUS_Y + 23, STATUS_ON_COLOR);
+            display.drawLine(129 + i, STATUS_Y + 5, 111 + i, STATUS_Y + 23, STATUS_ON_COLOR);
         }
     }
 

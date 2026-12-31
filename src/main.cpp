@@ -101,6 +101,7 @@ void setup()
 
     tft.fillScreen(BACKGROUND_COLOR);
     statusBar.begin();
+    statusBar.update(networkWifiConnected(), networkServerConnected(), networkPartnerOnline());
     heart.update(); // Grey until connected
 }
 
