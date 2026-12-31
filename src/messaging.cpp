@@ -16,9 +16,9 @@ static NetworkClientSecure secureClient;
 static PubSubClient mqtt(secureClient);
 static Settings settings;
 
-static String listenTopic;        // Messages for this board
-static String sendTopic;          // Messages for the partner
-static String myStatusTopic;      // Online or offline
+static String listenTopic;   // Messages for this board
+static String sendTopic;     // Messages for the partner
+static String myStatusTopic; // Online or offline
 static String partnerStatusTopic;
 
 static bool partnerOnline = false;
@@ -95,6 +95,7 @@ static void connectToBroker()
 void networkLoop()
 {
     static uint32_t lastAttempt = 0;
+    static bool tried = false;
 
     if (mqtt.connected())
     {
@@ -104,8 +105,9 @@ void networkLoop()
 
     partnerOnline = false;
 
-    if (WiFi.status() == WL_CONNECTED && millis() - lastAttempt >= RECONNECT_MS)
+    if (WiFi.status() == WL_CONNECTED && (!tried || millis() - lastAttempt >= RECONNECT_MS))
     {
+        tried = true;
         connectToBroker();
         lastAttempt = millis(); // Wait from the end of the try, a failed one can take a while
     }
@@ -113,7 +115,7 @@ void networkLoop()
 
 static bool sendToPartner(const String &text)
 {
-    return mqtt.connected() && mqtt.publish(sendTopic.c_str(), text.c_str());
+    return networkServerConnected() && mqtt.publish(sendTopic.c_str(), text.c_str());
 }
 
 bool networkSendBeat()

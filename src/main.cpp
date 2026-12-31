@@ -101,6 +101,7 @@ void setup()
 
     tft.fillScreen(BACKGROUND_COLOR);
     statusBar.begin();
+    heart.update(); // Grey until connected
 }
 
 void loop()
@@ -111,6 +112,8 @@ void loop()
 
     messageLine.update(buttonIsDown());
     statusBar.update(networkWifiConnected(), networkServerConnected(), networkPartnerOnline());
+    if (networkServerConnected())
+        heart.turnPink();
     heart.update();
 
     delay(5);

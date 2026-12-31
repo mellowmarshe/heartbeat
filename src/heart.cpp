@@ -100,11 +100,11 @@ static int mix(int from, int to, int shade)
 }
 
 // RGB565 packs 5 bits of red, 6 of green and 5 of blue
-static uint16_t shadeColor(int shade)
+static uint16_t shadeColor(int shade, uint16_t color)
 {
-    int red = mix(BACKGROUND_COLOR >> 11, HEART_COLOR >> 11, shade);
-    int green = mix((BACKGROUND_COLOR >> 5) & 0x3F, (HEART_COLOR >> 5) & 0x3F, shade);
-    int blue = mix(BACKGROUND_COLOR & 0x1F, HEART_COLOR & 0x1F, shade);
+    int red = mix(BACKGROUND_COLOR >> 11, color >> 11, shade);
+    int green = mix((BACKGROUND_COLOR >> 5) & 0x3F, (color >> 5) & 0x3F, shade);
+    int blue = mix(BACKGROUND_COLOR & 0x1F, color & 0x1F, shade);
     return (red << 11) | (green << 5) | blue;
 }
 
@@ -121,6 +121,15 @@ void Heart::beat()
         beatStartedAt = now;
 
     beating = true;
+}
+
+void Heart::turnPink()
+{
+    if (pink)
+        return;
+
+    pink = true;
+    sizeOnScreen = 0; // Draws the whole heart again in the new color
 }
 
 void Heart::update()
@@ -150,6 +159,7 @@ void Heart::draw(float size)
     uint8_t before[AREA_W];
     uint8_t after[AREA_W];
     uint16_t colors[AREA_W];
+    uint16_t color = pink ? HEART_COLOR : STATUS_OFF_COLOR;
 
     display.startWrite();
     for (int y = 0; y < AREA_H; y++)
@@ -170,7 +180,7 @@ void Heart::draw(float size)
             int start = x;
             int count = 0;
             while (x < AREA_W && before[x] != after[x])
-                colors[count++] = shadeColor(after[x++]);
+                colors[count++] = shadeColor(after[x++], color);
 
             display.setAddrWindow(left + start, top + y, count, 1);
             display.writePixels(colors, count);
