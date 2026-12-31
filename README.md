@@ -119,9 +119,10 @@ Heartbeats and messages are not saved. Anything sent while your partner is offli
 
 1. Make a deployment on EMQX and add a user for each board.
 2. Copy `include/secrets.h.example` to `include/secrets.h` and fill it in. One board is `a` and the other is `b`.
-3. On real boards, set `USE_SETUP_PAGE` to `1` in `include/config.h`.
-4. Build and upload with PlatformIO.
-5. Join the `Heartbeat-Setup` Wi-Fi (password `heartbeat123`) and fill in the page.
+3. Copy `include/presets.h.example` to `include/presets.h` and add your desired presets.
+4. On real boards, set `USE_SETUP_PAGE` to `1` in `include/config.h`.
+5. Build and upload with PlatformIO.
+6. Join the `Heartbeat-Setup` Wi-Fi (password `heartbeat123`) and fill in the page.
 
 To open the page again later, hold the button while powering the board on.
 
